@@ -1,0 +1,12 @@
+[project]
+name = "secguide"
+version = "0.1.0"
+description = "SecGuide - 웹 보안 점검 가이드 RAG (근거 인용 + 기권) + 코드 위험 패턴 스캐너"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+secguide = "secguide.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

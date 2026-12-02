@@ -1,0 +1,20 @@
+[
+  {"question": "비밀번호는 어떤 방식으로 해시해서 저장하나요?", "expect_doc": "auth"},
+  {"question": "로그인에 몇 번 실패하면 계정이 잠기나요?", "expect_doc": "auth"},
+  {"question": "세션 쿠키에는 어떤 속성을 설정해야 하나요?", "expect_doc": "session"},
+  {"question": "유휴 세션은 몇 분 후에 만료되나요?", "expect_doc": "session"},
+  {"question": "SQL 쿼리에 사용자 입력을 넣을 때는 어떻게 하나요?", "expect_doc": "input-validation"},
+  {"question": "eval로 사용자 입력을 실행해도 되나요?", "expect_doc": "input-validation"},
+  {"question": "API 키는 어디에서 읽어야 하나요?", "expect_doc": "secrets"},
+  {"question": "비밀 키는 얼마마다 교체하나요?", "expect_doc": "secrets"},
+  {"question": "로그에 기록하면 안 되는 정보는 무엇인가요?", "expect_doc": "logging"},
+  {"question": "감사 로그 보관 기간은 얼마인가요?", "expect_doc": "logging"},
+  {"question": "업로드 파일은 어디에 저장하나요?", "expect_doc": "file-upload"},
+  {"question": "업로드 파일 크기는 몇 MB까지 허용하나요?", "expect_doc": "file-upload"},
+  {"question": "의존성 취약점 스캔은 얼마나 자주 하나요?", "expect_doc": "dependencies"},
+  {"question": "CSRF 토큰은 어떻게 발급하나요?", "expect_doc": null, "near": true},
+  {"question": "다중 인증 MFA 앱 푸시는 어떻게 구현하나요?", "expect_doc": null, "near": true},
+  {"question": "쿠버네티스 노드 업그레이드 절차를 알려줘", "expect_doc": null},
+  {"question": "점심 메뉴 추천해줘", "expect_doc": null},
+  {"question": "신입 사원 연차 규정은?", "expect_doc": null}
+]
