@@ -49,6 +49,7 @@ class SecGuide:
         hit = sum(self.index.idf(t) for t in uniq if t in self.index.tf[chunk_idx])
         return hit / total if total else 0.0
 
+    # BM25 후보가 없거나 최상위 후보의 질문 포괄도가 기준 미만이면 답을 보류한다. 이 경로는 스캔의 위험도와 별개로 문서 답변 근거를 판단한다.
     def ask(self, question: str) -> Answer:
         hits = self.index.search(question, self.top_k)
         if not hits:
@@ -61,6 +62,7 @@ class SecGuide:
                           self.chunks[i].heading, round(s, 3)) for i, s in hits]
         return Answer(question, False, self._compose(q, hits[:2]), round(cov, 3), cites)
 
+    # 가이드 청크의 원문 문장만 뽑아서 붙인다. 질문에 어울리는 새 보안 조언을 임의로 생성하는 단계가 아니다.
     def _compose(self, q: list[str], hits: list[tuple[int, float]]) -> str:
         qs, parts = set(q), []
         for i, _ in hits:

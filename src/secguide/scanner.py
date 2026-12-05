@@ -59,11 +59,13 @@ class Finding:
         return asdict(self)
 
 
+# 줄별로 패턴을 찾는 리뷰 보조 단계이며 코드 실행이나 구문 트리 분석은 하지 않는다. 규칙이 검출되지 않아도 안전 판정으로 해석하지 않는다.
 def scan_text(code: str) -> list[Finding]:
     findings: list[Finding] = []
     for no, line in enumerate(code.splitlines(), start=1):
         for r in RULES:
             if any(p.search(line) for p in r["patterns"]):
+                # 일치한 문자열은 Findings에 넣지 않는다. 같은 규칙의 여러 패턴이 맞아도 한 줄에 해당 규칙은 한 번만 남기므로 리포트에 입력 원문이 섞이지 않는다.
                 findings.append(Finding(r["id"], r["severity"], no, r["message"], r["guide"]))
     return findings
 
