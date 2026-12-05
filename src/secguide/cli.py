@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps([f.to_dict() for f in findings], ensure_ascii=False, indent=2))
         else:
             print(to_markdown(findings, args.file))
+        # 출력 형식과 CI 판정을 나눈다. 심각도 HIGH가 있으면 1, 입력 파일을 못 읽으면 이전 분기에서 2를 반환한다.
         return 1 if has_high(findings) else 0
 
     mate = SecGuide.from_dir()

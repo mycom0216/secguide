@@ -58,4 +58,5 @@ def make_handler(mate: SecGuide):
 
 def serve(mate: SecGuide, port: int = 8000) -> None:
     print(f"SecGuide on http://127.0.0.1:{port}")
+    # 수업용 HTTP 화면은 루프백 주소에서만 연다. 같은 컴퓨터에서 브라우저로 확인하는 용도이며 일반 공개 서버가 아니다.
     HTTPServer(("127.0.0.1", port), make_handler(mate)).serve_forever()

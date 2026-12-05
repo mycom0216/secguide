@@ -41,6 +41,7 @@ class BM25:
         d = self.df.get(term, 0)
         return math.log(1 + (self.n - d + 0.5) / (d + 0.5))
 
+    # 문서별 토큰 빈도에 희소한 단어의 가중치를 곱하고 긴 문서의 단순 빈도 이점을 줄인다. 질의의 반복 단어는 같은 점수 항을 더하지 않는다.
     def score(self, q_tokens: list[str], i: int) -> float:
         s, tf, dl = 0.0, self.tf[i], self.len[i]
         for t in set(q_tokens):

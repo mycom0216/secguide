@@ -23,6 +23,7 @@ def split_markdown(doc: str, text: str) -> list[Chunk]:
             chunks.append(Chunk(f"{doc}#{heading}", doc, heading, body, title))
 
     for line in text.splitlines():
+        # 두 단계 제목이 문서 내부 인용 범위를 정한다. 먼저 쌓인 본문을 끝낸 뒤 새 제목으로 이동해야 규칙이 연결하는 링크가 올바르다.
         if line.startswith("## "):
             flush()
             heading, buf[:] = line[3:].strip(), []

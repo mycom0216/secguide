@@ -8,6 +8,7 @@ from .rag import SecGuide
 DEFAULT_GOLDEN = Path(__file__).resolve().parents[2] / "eval" / "golden.json"
 
 
+# 검색 답변이 인용해야 할 문서와 근거가 없어 보류해야 할 문항을 별도로 평가한다. 이 점수는 정적 스캐너가 취약점을 얼마나 잡는지와는 별개다.
 def run_eval(mate: SecGuide, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:
     items = json.loads(Path(golden_path).read_text(encoding="utf-8"))
     ans = [i for i in items if i["expect_doc"]]
