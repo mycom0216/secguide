@@ -50,6 +50,8 @@ class SecGuide:
         return hit / total if total else 0.0
 
     # BM25 후보가 없거나 최상위 후보의 질문 포괄도가 기준 미만이면 답을 보류한다. 이 경로는 스캔의 위험도와 별개로 문서 답변 근거를 판단한다.
+    # 검색은 정책 문서의 관련 구절을 찾는 기능이며, 실제 환경에서 그 정책이 적용됐는지 검사하지는 않습니다.
+    # 근거가 없거나 환경 정보가 빠진 질문의 답변을 준수 여부 판정과 구분하세요.
     def ask(self, question: str) -> Answer:
         hits = self.index.search(question, self.top_k)
         if not hits:
